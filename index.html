@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SakuTopup - Website Top Up Game Tercepat & Terpercaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .active-tab {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="glass sticky top-0 z-40 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchPage('home')">
+                <div class="bg-gradient-to-tr from-blue-500 to-indigo-600 p-2 rounded-xl shadow-lg">
+                    <i data-lucide="zap" class="w-6 h-6 text-white animate-pulse"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                    SAKUTOPUP
+                </span>
+            </div>
+            <nav class="flex items-center space-x-2">
+                <button onclick="switchPage('home')" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition duration-200 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i data-lucide="home" class="w-4 h-4"></i> Home
+                </button>
+                <button onclick="switchPage('track')" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition duration-200 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i data-lucide="search" class="w-4 h-4"></i> Lacak Pesanan
+                </button>
+                <button onclick="openAdminModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-blue-400 rounded-lg text-sm font-semibold transition duration-200 flex items-center gap-1.5 border border-slate-700">
+                    <i data-lucide="shield" class="w-4 h-4"></i> Panel Admin
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- 1. HOME PAGE -->
+        <section id="page-home" class="space-y-10">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl"></div>
+                
+                <div class="space-y-4 max-w-2xl relative z-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Layanan Aktif 24 Jam Fast Respon
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-black leading-tight tracking-tight">
+                        Top Up Game Favoritmu <br>
+                        <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">Instan & Aman</span>
+                    </h1>
+                    <p class="text-slate-400 text-sm md:text-base">
+                        SakuTopup menyediakan layanan pengisian Diamond Mobile Legends dan Free Fire paling murah dengan proses yang mudah. Cukup isi ID, pilih nominal, bayar, dan diamond langsung masuk!
+                    </p>
+                </div>
+                <div class="flex gap-4 w-full md:w-auto shrink-0">
+                    <div class="glass p-4 rounded-2xl flex flex-col items-center justify-center text-center w-28 md:w-32 border border-slate-800">
+                        <span class="text-2xl font-bold text-blue-400">100%</span>
+                        <span class="text-xs text-slate-400 mt-1">Legal & Aman</span>
+                    </div>
+                    <div class="glass p-4 rounded-2xl flex flex-col items-center justify-center text-center w-28 md:w-32 border border-slate-800">
+                        <span class="text-2xl font-bold text-indigo-400">&lt; 5 Menit</span>
+                        <span class="text-xs text-slate-400 mt-1">Proses Cepat</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Selection Grid -->
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight mb-6 flex items-center gap-2">
+                    <i data-lucide="gamepad-2" class="text-blue-500"></i> Pilih Game Populer
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Card MLBB -->
+                    <div onclick="selectGame('mlbb')" id="card-game-mlbb" class="group relative overflow-hidden rounded-2xl border-2 border-slate-800 bg-slate-900/40 p-6 cursor-pointer hover:border-blue-500 hover:shadow-lg transition-all duration-300">
+                        <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all duration-300"></div>
+                        <div class="flex items-center gap-5 relative z-10">
+                            <div class="w-20 h-20 bg-slate-800 rounded-xl overflow-hidden flex items-center justify-center border border-slate-700 shrink-0">
+                                <span class="text-3xl">⚔️</span>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-xl font-bold group-hover:text-blue-400 transition-colors">Mobile Legends</h3>
+                                <p class="text-xs text-slate-400">Bang Bang • Moonton</p>
+                                <span class="inline-block mt-2 text-xs bg-blue-500/15 text-blue-400 px-2.5 py-1 rounded-md font-semibold">Proses Instan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Free Fire -->
+                    <div onclick="selectGame('ff')" id="card-game-ff" class="group relative overflow-hidden rounded-2xl border-2 border-slate-800 bg-slate-900/40 p-6 cursor-pointer hover:border-indigo-500 hover:shadow-lg transition-all duration-300">
+                        <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl group-hover:bg-indigo-500/20 transition-all duration-300"></div>
+                        <div class="flex items-center gap-5 relative z-10">
+                            <div class="w-20 h-20 bg-slate-800 rounded-xl overflow-hidden flex items-center justify-center border border-slate-700 shrink-0">
+                                <span class="text-3xl">🔥</span>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-xl font-bold group-hover:text-indigo-400 transition-colors">Free Fire</h3>
+                                <p class="text-xs text-slate-400">Garena Battle Royale</p>
+                                <span class="inline-block mt-2 text-xs bg-indigo-500/15 text-indigo-400 px-2.5 py-1 rounded-md font-semibold">Proses Instan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail Pembelian Section (Muncul setelah klik game) -->
+            <div id="section-order-details" class="hidden space-y-8 animate-fadeIn">
+                <hr class="border-slate-800">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Kolom Kiri: Input Data & Pilih Nominal -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Step 1: Input ID -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-white text-sm">1</span>
+                                <h3 class="text-lg font-bold">Masukkan Detail Akun</h3>
+                            </div>
+                            
+                            <!-- Input khusus MLBB -->
+                            <div id="input-group-mlbb" class="hidden grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">User ID</label>
+                                    <input type="text" id="ml-user-id" placeholder="Contoh: 12345678" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 text-white transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Zone ID (Server)</label>
+                                    <input type="text" id="ml-zone-id" placeholder="Contoh: 1234" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 text-white transition">
+                                </div>
+                            </div>
+
+                            <!-- Input khusus FF -->
+                            <div id="input-group-ff" class="hidden">
+                                <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Player ID</label>
+                                <input type="text" id="ff-player-id" placeholder="Contoh: 987654321" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-white transition">
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Pilih Nominal -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-white text-sm">2</span>
+                                <h3 class="text-lg font-bold">Pilih Nominal Diamond</h3>
+                            </div>
+                            <!-- Grid Item Diamond -->
+                            <div id="diamond-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <!-- Generated Dynamic Items -->
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Pilih Pembayaran -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-white text-sm">3</span>
+                                <h3 class="text-lg font-bold">Pilih Metode Pembayaran</h3>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Admin 1 -->
+                                <div onclick="selectAdmin('admin1')" id="pay-admin1" class="border-2 border-slate-800 bg-slate-950 p-5 rounded-2xl cursor-pointer hover:border-blue-500 transition duration-200 relative">
+                                    <div class="flex items-start justify-between">
+                                        <div class="space-y-1">
+                                            <span class="text-xs font-extrabold text-blue-500 uppercase tracking-widest">Admin 1</span>
+                                            <h4 class="font-bold text-base text-white">Rifky</h4>
+                                            <p class="text-xs text-slate-400 mt-1">Bank: Seabank</p>
+                                            <p class="text-sm font-mono text-blue-400 font-semibold mt-1">9011 8534 4556</p>
+                                        </div>
+                                        <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-md font-semibold">Online</span>
+                                    </div>
+                                    <button onclick="copyToClipboard('901185344556', event)" class="absolute bottom-4 right-4 text-xs text-slate-400 hover:text-white bg-slate-800 px-2 py-1 rounded border border-slate-700 flex items-center gap-1">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Rek
+                                    </button>
+                                </div>
+
+                                <!-- Admin 2 -->
+                                <div onclick="selectAdmin('admin2')" id="pay-admin2" class="border-2 border-slate-800 bg-slate-950 p-5 rounded-2xl cursor-pointer hover:border-blue-500 transition duration-200 relative">
+                                    <div class="flex items-start justify-between">
+                                        <div class="space-y-1">
+                                            <span class="text-xs font-extrabold text-indigo-500 uppercase tracking-widest">Admin 2</span>
+                                            <h4 class="font-bold text-base text-white">Fuad</h4>
+                                            <p class="text-xs text-slate-400 mt-1">Bank: Seabank</p>
+                                            <p class="text-sm font-mono text-indigo-400 font-semibold mt-1">901406981977</p>
+                                        </div>
+                                        <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-md font-semibold">Online</span>
+                                    </div>
+                                    <button onclick="copyToClipboard('901406981977', event)" class="absolute bottom-4 right-4 text-xs text-slate-400 hover:text-white bg-slate-800 px-2 py-1 rounded border border-slate-700 flex items-center gap-1">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Rek
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Kontak Pembeli -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-white text-sm">4</span>
+                                <h3 class="text-lg font-bold">Kontak & Verifikasi</h3>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">No. WhatsApp (Untuk Info Status)</label>
+                                <input type="tel" id="user-whatsapp" placeholder="Contoh: 081234567890" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 text-white transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Checkout Summary -->
+                    <div class="space-y-6">
+                        <div class="glass p-6 rounded-2xl border border-slate-800 sticky top-24 space-y-6">
+                            <h3 class="text-lg font-bold pb-4 border-b border-slate-800 flex items-center gap-2">
+                                <i data-lucide="shopping-cart" class="text-blue-500"></i> Detail Pembelian
+                            </h3>
+
+                            <div class="space-y-4 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Game Terpilih</span>
+                                    <span id="summary-game" class="font-bold text-white">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">ID Tujuan</span>
+                                    <span id="summary-id" class="font-semibold text-white">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Item Dipilih</span>
+                                    <span id="summary-item" class="font-bold text-blue-400">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Metode Pembayaran</span>
+                                    <span id="summary-payment" class="font-bold text-indigo-400">-</span>
+                                </div>
+                                <hr class="border-slate-800">
+                                <div class="flex justify-between items-center py-2">
+                                    <span class="text-base font-bold text-white">Total Bayar</span>
+                                    <span id="summary-price" class="text-xl font-extrabold text-amber-400">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <button onclick="submitOrder()" class="w-full py-4 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg hover:shadow-blue-500/20 transition duration-300 flex items-center justify-center gap-2 text-base">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i> Kirim Form Top Up
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TRACK ORDER PAGE -->
+        <section id="page-track" class="hidden max-w-2xl mx-auto space-y-8 animate-fadeIn">
+            <div class="glass p-8 rounded-3xl border border-slate-800 space-y-6 text-center">
+                <div class="bg-blue-500/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto border border-blue-500/20 text-blue-500">
+                    <i data-lucide="search" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-black">Lacak Status Pesanan</h2>
+                    <p class="text-sm text-slate-400">Masukkan ID Transaksi unik yang Anda dapatkan saat melakukan submit top-up.</p>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" id="track-id" placeholder="Masukkan ID Transaksi (Contoh: SAKU-XXXXX)" class="flex-grow bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-blue-500 text-white font-mono uppercase tracking-wider transition">
+                    <button onclick="trackOrder()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-xl font-semibold transition flex items-center gap-1.5 shrink-0">
+                        Lacak
+                    </button>
+                </div>
+            </div>
+
+            <!-- Track Result Container -->
+            <div id="track-result" class="hidden glass p-6 rounded-3xl border border-slate-800 space-y-6 animate-fadeIn">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs text-slate-400 uppercase font-mono tracking-widest">ID Transaksi</span>
+                        <h4 id="res-id" class="text-lg font-bold font-mono text-white">SAKU-123456</h4>
+                    </div>
+                    <span id="res-status-badge" class="px-3 py-1.5 rounded-full text-xs font-bold">PENDING</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <span class="text-xs text-slate-500 block">Game</span>
+                        <span id="res-game" class="font-bold text-white">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block">Tujuan Akun</span>
+                        <span id="res-target" class="font-mono font-bold text-white">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block">Produk</span>
+                        <span id="res-product" class="font-semibold text-blue-400">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block">Pembayaran Ke</span>
+                        <span id="res-payment" class="font-semibold text-white">-</span>
+                    </div>
+                    <div class="col-span-2 pt-2 border-t border-slate-800/50 flex justify-between items-center">
+                        <span class="text-xs text-slate-400">Total Pembayaran</span>
+                        <span id="res-price" class="text-lg font-extrabold text-amber-400">-</span>
+                    </div>
+                </div>
+
+                <!-- Custom Instruction Box based on Status -->
+                <div id="res-instruction" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs leading-relaxed text-slate-300">
+                    <!-- Dinamis -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="glass border-t border-slate-800 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+            <div class="flex items-center space-x-2">
+                <div class="bg-slate-800 p-1.5 rounded-lg text-blue-500">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-slate-300">SakuTopup © 2026. All Rights Reserved.</span>
+            </div>
+            <div class="flex space-x-6 text-slate-400">
+                <span class="hover:text-white cursor-pointer transition">Syarat & Ketentuan</span>
+                <span class="hover:text-white cursor-pointer transition">Kebijakan Privasi</span>
+                <span onclick="openAdminModal()" class="text-blue-400 hover:underline cursor-pointer transition flex items-center gap-1">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Admin Portal
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: ADMIN LOGIN -->
+    <div id="modal-admin-login" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass max-w-md w-full rounded-3xl p-6 md:p-8 space-y-6 border border-slate-800 relative animate-fadeIn">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center mx-auto text-blue-500 border border-blue-500/20">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-bold">Portal Autentikasi Admin</h3>
+                <p class="text-xs text-slate-400">Silakan login menggunakan kredensial administrator Anda.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Username</label>
+                    <input type="text" id="admin-user" placeholder="Ketik username..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Password</label>
+                    <input type="password" id="admin-pass" placeholder="Ketik password..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <button onclick="loginAdmin()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition duration-200">
+                    Login Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: FULLSCREEN ADMIN PANEL -->
+    <div id="modal-admin-panel" class="fixed inset-0 bg-slate-950 z-50 overflow-y-auto hidden">
+        <!-- Admin Header -->
+        <header class="glass sticky top-0 z-10 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="bg-red-500/10 text-red-500 border border-red-500/20 px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider">Console</span>
+                <span class="text-lg font-bold text-white">SakuTopup Dashboard Admin</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 hidden md:inline">Logged in as: <strong class="text-blue-400">Administrator</strong></span>
+                <button onclick="logoutAdmin()" class="bg-red-950 hover:bg-red-900 border border-red-800 text-red-400 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Admin Content Wrapper -->
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 space-y-8">
+            
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass p-5 rounded-2xl border border-slate-800 flex items-center gap-4">
+                    <div class="p-3 bg-blue-500/10 text-blue-500 rounded-xl"><i data-lucide="shopping-bag" class="w-6 h-6"></i></div>
+                    <div>
+                        <span class="text-xs text-slate-400">Total Pesanan</span>
+                        <h4 id="stat-total-orders" class="text-2xl font-black">0</h4>
+                    </div>
+                </div>
+                <div class="glass p-5 rounded-2xl border border-slate-800 flex items-center gap-4">
+                    <div class="p-3 bg-amber-500/10 text-amber-500 rounded-xl"><i data-lucide="clock" class="w-6 h-6"></i></div>
+                    <div>
+                        <span class="text-xs text-slate-400">Pesanan Pending</span>
+                        <h4 id="stat-pending-orders" class="text-2xl font-black text-amber-500">0</h4>
+                    </div>
+                </div>
+                <div class="glass p-5 rounded-2xl border border-slate-800 flex items-center gap-4">
+                    <div class="p-3 bg-emerald-500/10 text-emerald-500 rounded-xl"><i data-lucide="check-circle" class="w-6 h-6"></i></div>
+                    <div>
+                        <span class="text-xs text-slate-400">Selesai / Sukses</span>
+                        <h4 id="stat-success-orders" class="text-2xl font-black text-emerald-500">0</h4>
+                    </div>
+                </div>
+                <div class="glass p-5 rounded-2xl border border-slate-800 flex items-center gap-4">
+                    <div class="p-3 bg-indigo-500/10 text-indigo-500 rounded-xl"><i data-lucide="wallet" class="w-6 h-6"></i></div>
+                    <div>
+                        <span class="text-xs text-slate-400">Omset Penjualan</span>
+                        <h4 id="stat-revenue" class="text-xl font-black text-amber-400">Rp 0</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Admin Navigation -->
+            <div class="flex border-b border-slate-800 gap-1.5">
+                <button onclick="switchAdminTab('orders')" id="btn-tab-orders" class="px-5 py-3 text-sm font-semibold text-white border-b-2 border-blue-500 transition flex items-center gap-2">
+                    <i data-lucide="list-todo" class="w-4 h-4"></i> Kelola Transaksi Masuk
+                </button>
+                <button onclick="switchAdminTab('db')" id="btn-tab-db" class="px-5 py-3 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-2">
+                    <i data-lucide="database" class="w-4 h-4"></i> Pengaturan Database Produk
+                </button>
+            </div>
+
+            <!-- TAB 1: KELOLA TRANSAKSI -->
+            <div id="admin-tab-orders" class="space-y-6">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold">Daftar Masuk Transaksi Top Up</h3>
+                        <p class="text-xs text-slate-400">Konfirmasi pembayaran dan kelola status Diamond game pembeli di sini.</p>
+                    </div>
+                    <!-- Filter status -->
+                    <div class="flex gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs">
+                        <button onclick="filterOrders('ALL')" class="px-3 py-1.5 rounded-md font-medium text-white bg-slate-800">Semua</button>
+                        <button onclick="filterOrders('PENDING')" class="px-3 py-1.5 rounded-md font-medium text-amber-500">Pending</button>
+                        <button onclick="filterOrders('SUCCESS')" class="px-3 py-1.5 rounded-md font-medium text-emerald-500">Sukses</button>
+                    </div>
+                </div>
+
+                <!-- Table Transaksi -->
+                <div class="glass rounded-2xl overflow-hidden border border-slate-800">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-900 text-slate-400 uppercase text-xs tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-4">ID Transaksi</th>
+                                    <th class="px-6 py-4">Tujuan Akun / Game</th>
+                                    <th class="px-6 py-4">Item & Nominal</th>
+                                    <th class="px-6 py-4">Pembayaran / Admin</th>
+                                    <th class="px-6 py-4">Status</th>
+                                    <th class="px-6 py-4 text-right">Aksi Kelola</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-order-list" class="divide-y divide-slate-800">
+                                <!-- Dynamic order rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PENGATURAN DATABASE (SETUP DAN UPDATE NOMINAL DIAMOND & HARGA) -->
+            <div id="admin-tab-db" class="hidden space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold">Manajemen Database & Setup Harga Diamond</h3>
+                    <p class="text-xs text-slate-400">Ubah harga, hapus, atau tambahkan jenis nominal diamond baru ke interface user.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Form Tambah/Edit Item -->
+                    <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4 h-fit">
+                        <h4 class="font-bold text-base text-white border-b border-slate-800 pb-3" id="db-form-title">Tambah Nominal Diamond</h4>
+                        <input type="hidden" id="edit-item-id">
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Pilih Game</label>
+                            <select id="db-game-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                                <option value="mlbb">Mobile Legends</option>
+                                <option value="ff">Free Fire</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Nominal (Contoh: "100 Diamonds")</label>
+                            <input type="text" id="db-nominal" placeholder="Contoh: 86 Diamonds" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Harga (Hanya Angka)</label>
+                            <input type="number" id="db-price" placeholder="Contoh: 20000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="saveDbProduct()" class="flex-grow py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition">
+                                Simpan Item
+                            </button>
+                            <button id="btn-cancel-edit" onclick="resetDbForm()" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 rounded-xl text-sm transition">
+                                Batal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- List Database Terdaftar -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="flex gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800 w-fit text-xs font-bold">
+                            <button onclick="showDbGameList('mlbb')" id="db-tab-mlbb" class="px-4 py-2 rounded-lg bg-blue-600 text-white">Mobile Legends</button>
+                            <button onclick="showDbGameList('ff')" id="db-tab-ff" class="px-4 py-2 rounded-lg text-slate-400">Free Fire</button>
+                        </div>
+
+                        <div class="glass rounded-2xl border border-slate-800 overflow-hidden">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-900 text-slate-400 uppercase text-xs font-bold">
+                                    <tr>
+                                        <th class="px-6 py-3.5">Nominal Diamond</th>
+                                        <th class="px-6 py-3.5">Harga</th>
+                                        <th class="px-6 py-3.5 text-right">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="db-product-list" class="divide-y divide-slate-800">
+                                    <!-- Dynamic DB items -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
+
+    <script>
+        // ==========================================
+        // DATABASE SEED & LOCAL STORAGE INTEGRATION
+        // ==========================================
+        // Data default jika database lokal kosong (Seeding awal)
+        const defaultMlbbDiamonds = [
+            { id: "ml1", name: "3 Diamonds", price: 1500 },
+            { id: "ml2", name: "12 Diamonds", price: 3500 },
+            { id: "ml3", name: "28 Diamonds", price: 8000 },
+            { id: "ml4", name: "59 Diamonds", price: 16000 },
+            { id: "ml5", name: "86 Diamonds", price: 21000 },
+            { id: "ml6", name: "172 Diamonds", price: 42000 },
+            { id: "ml7", name: "257 Diamonds", price: 61000 },
+            { id: "ml8", name: "344 Diamonds", price: 82000 }
+        ];
+
+        const defaultFfDiamonds = [
+            { id: "ff1", name: "5 Diamonds", price: 1000 },
+            { id: "ff2", name: "12 Diamonds", price: 2000 },
+            { id: "ff3", name: "50 Diamonds", price: 8000 },
+            { id: "ff4", name: "70 Diamonds", price: 10000 },
+            { id: "ff5", name: "140 Diamonds", price: 19000 },
+            { id: "ff6", name: "355 Diamonds", price: 46000 },
+            { id: "ff7", name: "720 Diamonds", price: 90000 }
+        ];
+
+        // Mempersiapkan Database (Mock Database in Local Storage)
+        let dbProducts = JSON.parse(localStorage.getItem('sakutopup_db_products'));
+        if (!dbProducts) {
+            dbProducts = {
+                mlbb: defaultMlbbDiamonds,
+                ff: defaultFfDiamonds
+            };
+            localStorage.setItem('sakutopup_db_products', JSON.stringify(dbProducts));
+        }
+
+        // Database Pesanan (Orders)
+        let dbOrders = JSON.parse(localStorage.getItem('sakutopup_db_orders')) || [];
+
+        // Data Akun Admin Default
+        const adminCredentials = {
+            username: "admin",
+            password: "adminganteng123"
+        };
+
+        // ==========================================
+        // APP STATE (GLOBAL VARIABLES)
+        // ==========================================
+        let selectedGameKey = ''; // 'mlbb' atau 'ff'
+        let selectedDiamondId = '';
+        let selectedAdminKey = ''; // 'admin1' atau 'admin2'
+        let currentAdminTab = 'orders';
+        let currentDbGameTab = 'mlbb';
+        let activeOrderFilter = 'ALL';
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        window.onload = function() {
+            lucide.createIcons();
+            switchPage('home');
+        };
+
+        // ==========================================
+        // ROUTING / PAGES SWITCH
+        // ==========================================
+        function switchPage(pageId) {
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-track').classList.add('hidden');
+            
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // CLIENT INTERACTIVE ACTION
+        // ==========================================
+        function selectGame(gameKey) {
+            selectedGameKey = gameKey;
+            selectedDiamondId = '';
+            
+            // Highlight selected game card
+            document.getElementById('card-game-mlbb').className = "group relative overflow-hidden rounded-2xl border-2 bg-slate-900/40 p-6 cursor-pointer hover:border-blue-500 hover:shadow-lg transition-all duration-300 " + (gameKey === 'mlbb' ? 'border-blue-500 ring-2 ring-blue-500/30' : 'border-slate-800');
+            document.getElementById('card-game-ff').className = "group relative overflow-hidden rounded-2xl border-2 bg-slate-900/40 p-6 cursor-pointer hover:border-indigo-500 hover:shadow-lg transition-all duration-300 " + (gameKey === 'ff' ? 'border-indigo-500 ring-2 ring-indigo-500/30' : 'border-slate-800');
+
+            // Toggle Input form groups
+            if (gameKey === 'mlbb') {
+                document.getElementById('input-group-mlbb').classList.remove('hidden');
+                document.getElementById('input-group-ff').classList.add('hidden');
+                document.getElementById('summary-game').textContent = "Mobile Legends";
+            } else {
+                document.getElementById('input-group-mlbb').classList.add('hidden');
+                document.getElementById('input-group-ff').classList.remove('hidden');
+                document.getElementById('summary-game').textContent = "Free Fire";
+            }
+
+            // Render Diamonds from Database
+            renderDiamonds();
+            
+            // Show Order Detail Section
+            document.getElementById('section-order-details').classList.remove('hidden');
+            
+            // Reset Summary Checkout
+            updateSummary();
+
+            // Smooth scroll to step 1
+            setTimeout(() => {
+                document.getElementById('section-order-details').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        function renderDiamonds() {
+            const container = document.getElementById('diamond-grid');
+            container.innerHTML = '';
+
+            const list = dbProducts[selectedGameKey] || [];
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-slate-500">Belum ada pilihan produk untuk game ini.</div>`;
+                return;
+            }
+
+            list.forEach(item => {
+                const isSelected = selectedDiamondId === item.id;
+                const activeClasses = isSelected ? 'border-blue-500 bg-blue-500/10 shadow-md ring-1 ring-blue-500' : 'border-slate-800 bg-slate-950 hover:border-slate-700';
+                
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border-2 text-center cursor-pointer transition duration-200 ${activeClasses}`;
+                card.onclick = () => selectDiamond(item.id);
+                card.innerHTML = `
+                    <div class="font-bold text-sm text-white">${item.name}</div>
+                    <div class="text-xs text-amber-400 font-semibold mt-1">Rp ${formatRupiah(item.price)}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectDiamond(id) {
+            selectedDiamondId = id;
+            renderDiamonds();
+            updateSummary();
+        }
+
+        function selectAdmin(adminKey) {
+            selectedAdminKey = adminKey;
+            
+            // Highlight card
+            document.getElementById('pay-admin1').className = "border-2 bg-slate-950 p-5 rounded-2xl cursor-pointer hover:border-blue-500 transition duration-200 relative " + (adminKey === 'admin1' ? 'border-blue-500 bg-blue-500/5' : 'border-slate-800');
+            document.getElementById('pay-admin2').className = "border-2 bg-slate-950 p-5 rounded-2xl cursor-pointer hover:border-blue-500 transition duration-200 relative " + (adminKey === 'admin2' ? 'border-blue-500 bg-indigo-500/5' : 'border-slate-800');
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            let targetId = '-';
+            let itemName = '-';
+            let priceText = 'Rp 0';
+            let paymentText = '-';
+
+            // Get target ID
+            if (selectedGameKey === 'mlbb') {
+                const mlUser = document.getElementById('ml-user-id').value.trim();
+                const mlZone = document.getElementById('ml-zone-id').value.trim();
+                if (mlUser && mlZone) targetId = `${mlUser} (${mlZone})`;
+            } else if (selectedGameKey === 'ff') {
+                const ffId = document.getElementById('ff-player-id').value.trim();
+                if (ffId) targetId = ffId;
+            }
+
+            // Get selected product details
+            if (selectedGameKey && selectedDiamondId) {
+                const item = dbProducts[selectedGameKey].find(d => d.id === selectedDiamondId);
+                if (item) {
+                    itemName = item.name;
+                    priceText = `Rp ${formatRupiah(item.price)}`;
+                }
+            }
+
+            // Get Payment method name
+            if (selectedAdminKey === 'admin1') {
+                paymentText = 'Rifky (Seabank)';
+            } else if (selectedAdminKey === 'admin2') {
+                paymentText = 'Fuad (Seabank)';
+            }
+
+            // Render to summary screen
+            document.getElementById('summary-id').textContent = targetId;
+            document.getElementById('summary-item').textContent = itemName;
+            document.getElementById('summary-payment').textContent = paymentText;
+            document.getElementById('summary-price').textContent = priceText;
+        }
+
+        // Listener for input ID update live
+        document.getElementById('ml-user-id').addEventListener('input', updateSummary);
+        document.getElementById('ml-zone-id').addEventListener('input', updateSummary);
+        document.getElementById('ff-player-id').addEventListener('input', updateSummary);
+
+        // ==========================================
+        // ORDER ACTION (TRANSAKSI SUBMIT)
+        // ==========================================
+        function submitOrder() {
+            // Validation
+            if (!selectedGameKey) {
+                showToast("Pilih game terlebih dahulu!", "error");
+                return;
+            }
+
+            let targetId = '';
+            if (selectedGameKey === 'mlbb') {
+                const uid = document.getElementById('ml-user-id').value.trim();
+                const zone = document.getElementById('ml-zone-id').value.trim();
+                if (!uid || !zone) {
+                    showToast("User ID dan Zone ID Mobile Legends wajib diisi!", "error");
+                    return;
+                }
+                targetId = `${uid}(${zone})`;
+            } else {
+                const uid = document.getElementById('ff-player-id').value.trim();
+                if (!uid) {
+                    showToast("Player ID Free Fire wajib diisi!", "error");
+                    return;
+                }
+                targetId = uid;
+            }
+
+            if (!selectedDiamondId) {
+                showToast("Pilih nominal diamond terlebih dahulu!", "error");
+                return;
+            }
+
+            if (!selectedAdminKey) {
+                showToast("Pilih metode pembayaran (Admin) terlebih dahulu!", "error");
+                return;
+            }
+
+            const wa = document.getElementById('user-whatsapp').value.trim();
+            if (!wa) {
+                showToast("Nomor WhatsApp diperlukan untuk update status!", "error");
+                return;
+            }
+
+            // Retrieve product info
+            const item = dbProducts[selectedGameKey].find(d => d.id === selectedDiamondId);
+            
+            // Create Order Object
+            const orderId = 'SAKU-' + Math.floor(100000 + Math.random() * 900000);
+            const newOrder = {
+                id: orderId,
+                game: selectedGameKey === 'mlbb' ? 'Mobile Legends' : 'Free Fire',
+                target: targetId,
+                product: item.name,
+                price: item.price,
+                payment: selectedAdminKey === 'admin1' ? 'Rifky (Seabank - 901185344556)' : 'Fuad (Seabank - 901406981977)',
+                whatsapp: wa,
+                status: 'PENDING',
+                timestamp: new Date().toLocaleString('id-ID')
+            };
+
+            // Save order to Local storage
+            dbOrders.unshift(newOrder);
+            localStorage.setItem('sakutopup_db_orders', JSON.stringify(dbOrders));
+
+            // Redirect to track page
+            switchPage('track');
+            document.getElementById('track-id').value = orderId;
+            trackOrder();
+
+            showToast("Pesanan berhasil dikirim! Silakan transfer.", "success");
+            
+            // Reset fields
+            document.getElementById('ml-user-id').value = '';
+            document.getElementById('ml-zone-id').value = '';
+            document.getElementById('ff-player-id').value = '';
+            document.getElementById('user-whatsapp').value = '';
+        }
+
+        // ==========================================
+        // CLIENT TRACK ORDER ACTION
+        // ==========================================
+        function trackOrder() {
+            const trackId = document.getElementById('track-id').value.trim().toUpperCase();
+            if (!trackId) {
+                showToast("Ketik ID Transaksi!", "error");
+                return;
+            }
+
+            const order = dbOrders.find(o => o.id === trackId);
+            const resultBox = document.getElementById('track-result');
+
+            if (!order) {
+                resultBox.classList.add('hidden');
+                showToast("ID Transaksi tidak ditemukan!", "error");
+                return;
+            }
+
+            // Render details
+            document.getElementById('res-id').textContent = order.id;
+            document.getElementById('res-game').textContent = order.game;
+            document.getElementById('res-target').textContent = order.target;
+            document.getElementById('res-product').textContent = order.product;
+            document.getElementById('res-payment').textContent = order.payment;
+            document.getElementById('res-price').textContent = `Rp ${formatRupiah(order.price)}`;
+
+            // Badge status
+            const badge = document.getElementById('res-status-badge');
+            let badgeClass = '';
+            let statusText = order.status;
+            let instructHtml = '';
+
+            if (order.status === 'PENDING') {
+                badgeClass = 'bg-amber-500/10 text-amber-500 border border-amber-500/20';
+                instructHtml = `
+                    <p class="font-bold text-amber-500 mb-1">📢 Instruksi Pembayaran:</p>
+                    <p>Silakan lakukan transfer sebesar <strong class="text-white">Rp ${formatRupiah(order.price)}</strong> ke rekening <strong class="text-white">${order.payment}</strong>.</p>
+                    <p class="mt-1">Setelah transfer, kirim bukti transfer ke WhatsApp Admin untuk diproses secara instan!</p>
+                `;
+            } else if (order.status === 'PROSES') {
+                badgeClass = 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
+                instructHtml = `
+                    <p class="font-bold text-blue-400 mb-1">⚡ Pesanan Diproses:</p>
+                    <p>Admin sedang memvalidasi pembayaran dan mengirimkan diamond ke akun Anda. Mohon ditunggu 1-3 menit.</p>
+                `;
+            } else if (order.status === 'SUCCESS') {
+                badgeClass = 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+                instructHtml = `
+                    <p class="font-bold text-emerald-400 mb-1">✅ Berhasil Terkirim:</p>
+                    <p>Diamond telah berhasil dimasukkan ke akun Anda. Terima kasih telah melakukan top up di SakuTopup!</p>
+                `;
+            } else {
+                badgeClass = 'bg-red-500/10 text-red-400 border border-red-500/20';
+                instructHtml = `
+                    <p class="font-bold text-red-400 mb-1">❌ Pesanan Dibatalkan:</p>
+                    <p>Transaksi ini dibatalkan/ditolak oleh admin. Hubungi Admin jika Anda merasa terjadi kesalahan.</p>
+                `;
+            }
+
+            badge.className = `px-3 py-1.5 rounded-full text-xs font-bold ${badgeClass}`;
+            badge.textContent = statusText;
+            document.getElementById('res-instruction').innerHTML = instructHtml;
+
+            // Show result block
+            resultBox.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // PORTAL ADMIN LOGIN / LOGOUT LOGIC
+        // ==========================================
+        function openAdminModal() {
+            // Check if already logged in
+            if (sessionStorage.getItem('sakutopup_is_admin') === 'true') {
+                openAdminPanel();
+            } else {
+                document.getElementById('modal-admin-login').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('modal-admin-login').classList.add('hidden');
+        }
+
+        function loginAdmin() {
+            const user = document.getElementById('admin-user').value.trim();
+            const pass = document.getElementById('admin-pass').value.trim();
+
+            if (user === adminCredentials.username && pass === adminCredentials.password) {
+                sessionStorage.setItem('sakutopup_is_admin', 'true');
+                closeAdminModal();
+                openAdminPanel();
+                showToast("Berhasil login sebagai Admin", "success");
+                
+                // Clear login fields
+                document.getElementById('admin-user').value = '';
+                document.getElementById('admin-pass').value = '';
+            } else {
+                showToast("Username atau Password salah!", "error");
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('modal-admin-panel').classList.remove('hidden');
+            // Refresh stats & render lists
+            updateAdminStats();
+            renderAdminOrders();
+            renderDbProducts();
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('sakutopup_is_admin');
+            document.getElementById('modal-admin-panel').classList.add('hidden');
+            showToast("Anda telah logout dari Panel Admin", "info");
+        }
+
+        // ==========================================
+        // ADMIN DASHBOARD & MANAJEMEN PESANAN
+        // ==========================================
+        function updateAdminStats() {
+            const total = dbOrders.length;
+            const pending = dbOrders.filter(o => o.status === 'PENDING' || o.status === 'PROSES').length;
+            const success = dbOrders.filter(o => o.status === 'SUCCESS').length;
+            
+            // Calculate revenue
+            const revenue = dbOrders
+                .filter(o => o.status === 'SUCCESS')
+                .reduce((acc, current) => acc + current.price, 0);
+
+            document.getElementById('stat-total-orders').textContent = total;
+            document.getElementById('stat-pending-orders').textContent = pending;
+            document.getElementById('stat-success-orders').textContent = success;
+            document.getElementById('stat-revenue').textContent = `Rp ${formatRupiah(revenue)}`;
+        }
+
+        function switchAdminTab(tabKey) {
+            currentAdminTab = tabKey;
+            
+            // Manage UI Button State
+            if (tabKey === 'orders') {
+                document.getElementById('btn-tab-orders').className = "px-5 py-3 text-sm font-semibold text-white border-b-2 border-blue-500 transition flex items-center gap-2";
+                document.getElementById('btn-tab-db').className = "px-5 py-3 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-2";
+                
+                document.getElementById('admin-tab-orders').classList.remove('hidden');
+                document.getElementById('admin-tab-db').classList.add('hidden');
+                renderAdminOrders();
+            } else {
+                document.getElementById('btn-tab-orders').className = "px-5 py-3 text-sm font-semibold text-slate-400 hover:text-white transition flex items-center gap-2";
+                document.getElementById('btn-tab-db').className = "px-5 py-3 text-sm font-semibold text-white border-b-2 border-blue-500 transition flex items-center gap-2";
+                
+                document.getElementById('admin-tab-orders').classList.add('hidden');
+                document.getElementById('admin-tab-db').classList.remove('hidden');
+                renderDbProducts();
+            }
+        }
+
+        function filterOrders(status) {
+            activeOrderFilter = status;
+            renderAdminOrders();
+        }
+
+        function renderAdminOrders() {
+            const tbody = document.getElementById('admin-order-list');
+            tbody.innerHTML = '';
+
+            let filtered = dbOrders;
+            if (activeOrderFilter !== 'ALL') {
+                if (activeOrderFilter === 'PENDING') {
+                    filtered = dbOrders.filter(o => o.status === 'PENDING' || o.status === 'PROSES');
+                } else {
+                    filtered = dbOrders.filter(o => o.status === activeOrderFilter);
+                }
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-10 text-center text-slate-500">
+                            Tidak ada data transaksi masuk.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filtered.forEach(order => {
+                let statusBadge = '';
+                if (order.status === 'PENDING') statusBadge = `<span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 px-2 py-1 rounded-md text-xs font-bold">PENDING</span>`;
+                else if (order.status === 'PROSES') statusBadge = `<span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-1 rounded-md text-xs font-bold">PROSES</span>`;
+                else if (order.status === 'SUCCESS') statusBadge = `<span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-1 rounded-md text-xs font-bold">SUCCESS</span>`;
+                else statusBadge = `<span class="bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-1 rounded-md text-xs font-bold">BATAL</span>`;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/30 transition-colors";
+                tr.innerHTML = `
+                    <td class="px-6 py-4 font-mono font-bold text-slate-300">
+                        ${order.id}
+                        <span class="block text-[10px] text-slate-500 font-normal mt-0.5">${order.timestamp}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-semibold block">${order.target}</span>
+                        <span class="text-xs text-slate-400">${order.game}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-white font-bold block">${order.product}</span>
+                        <span class="text-xs text-amber-400 font-semibold">Rp ${formatRupiah(order.price)}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-slate-300 text-xs block">${order.payment}</span>
+                        <a href="https://wa.me/${order.whatsapp}" target="_blank" class="text-[11px] text-emerald-400 hover:underline flex items-center gap-0.5 mt-0.5">
+                            <i data-lucide="phone" class="w-3 h-3"></i> Hub: ${order.whatsapp}
+                        </a>
+                    </td>
+                    <td class="px-6 py-4">
+                        ${statusBadge}
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                            ${order.status === 'PENDING' ? `
+                                <button onclick="setOrderStatus('${order.id}', 'PROSES')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded transition">Proses</button>
+                            ` : ''}
+                            ${order.status === 'PROSES' || order.status === 'PENDING' ? `
+                                <button onclick="setOrderStatus('${order.id}', 'SUCCESS')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded transition">Sukseskan</button>
+                                <button onclick="setOrderStatus('${order.id}', 'BATAL')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded transition">Batalkan</button>
+                            ` : ''}
+                            <button onclick="deleteOrder('${order.id}')" class="bg-slate-800 hover:bg-red-950 text-slate-400 hover:text-red-400 border border-slate-700 hover:border-red-800 text-xs font-semibold px-2.5 py-1.5 rounded transition">Hapus</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Re-render lucide icons inside dynamically created DOM
+            lucide.createIcons();
+        }
+
+        function setOrderStatus(orderId, newStatus) {
+            dbOrders = dbOrders.map(o => {
+                if (o.id === orderId) {
+                    return { ...o, status: newStatus };
+                }
+                return o;
+            });
+            localStorage.setItem('sakutopup_db_orders', JSON.stringify(dbOrders));
+            
+            renderAdminOrders();
+            updateAdminStats();
+            showToast(`Status transaksi ${orderId} diubah ke ${newStatus}`, "success");
+        }
+
+        function deleteOrder(orderId) {
+            if (confirm("Apakah Anda yakin ingin menghapus log transaksi " + orderId + "?")) {
+                dbOrders = dbOrders.filter(o => o.id !== orderId);
+                localStorage.setItem('sakutopup_db_orders', JSON.stringify(dbOrders));
+                renderAdminOrders();
+                updateAdminStats();
+                showToast("Transaksi berhasil dihapus dari database", "info");
+            }
+        }
+
+        // ==========================================
+        // DATABASE MANIPULATION (SETUP NOMINAL & HARGA)
+        // ==========================================
+        function showDbGameList(gameKey) {
+            currentDbGameTab = gameKey;
+            
+            document.getElementById('db-tab-mlbb').className = "px-4 py-2 rounded-lg " + (gameKey === 'mlbb' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white');
+            document.getElementById('db-tab-ff').className = "px-4 py-2 rounded-lg " + (gameKey === 'ff' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white');
+
+            renderDbProducts();
+        }
+
+        function renderDbProducts() {
+            const tbody = document.getElementById('db-product-list');
+            tbody.innerHTML = '';
+
+            const list = dbProducts[currentDbGameTab] || [];
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="px-6 py-6 text-center text-slate-500">
+                            Belum ada produk terdaftar untuk game ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            list.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/20";
+                tr.innerHTML = `
+                    <td class="px-6 py-3.5 font-bold text-white">${item.name}</td>
+                    <td class="px-6 py-3.5 text-amber-400 font-semibold">Rp ${formatRupiah(item.price)}</td>
+                    <td class="px-6 py-3.5 text-right space-x-1.5">
+                        <button onclick="editDbProduct('${item.id}')" class="text-blue-400 hover:text-white bg-slate-800 hover:bg-blue-600 px-2.5 py-1 rounded transition text-xs">Ubah</button>
+                        <button onclick="deleteDbProduct('${item.id}')" class="text-red-400 hover:text-white bg-slate-800 hover:bg-red-600 px-2.5 py-1 rounded transition text-xs">Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveDbProduct() {
+            const gameSelect = document.getElementById('db-game-select').value;
+            const nominal = document.getElementById('db-nominal').value.trim();
+            const price = parseInt(document.getElementById('db-price').value);
+            const editId = document.getElementById('edit-item-id').value;
+
+            if (!nominal || isNaN(price)) {
+                showToast("Data nominal dan harga harus diisi dengan benar!", "error");
+                return;
+            }
+
+            if (editId) {
+                // Mode Edit: Update item yang sudah ada
+                dbProducts[gameSelect] = dbProducts[gameSelect].map(item => {
+                    if (item.id === editId) {
+                        return { ...item, name: nominal, price: price };
+                    }
+                    return item;
+                });
+                showToast("Produk berhasil diupdate!", "success");
+            } else {
+                // Mode Tambah: Buat item baru
+                const newItem = {
+                    id: gameSelect + Date.now(),
+                    name: nominal,
+                    price: price
+                };
+                dbProducts[gameSelect].push(newItem);
+                showToast("Produk baru berhasil ditambahkan!", "success");
+            }
+
+            // Save back to Local Storage
+            localStorage.setItem('sakutopup_db_products', JSON.stringify(dbProducts));
+            
+            // Clean up
+            resetDbForm();
+            renderDbProducts();
+            
+            // Refresh Client view jika game tsb aktif
+            if (selectedGameKey === gameSelect) {
+                renderDiamonds();
+            }
+        }
+
+        function editDbProduct(id) {
+            // Find item
+            let foundItem = null;
+            let foundGame = '';
+
+            for (const gameKey in dbProducts) {
+                const item = dbProducts[gameKey].find(d => d.id === id);
+                if (item) {
+                    foundItem = item;
+                    foundGame = gameKey;
+                    break;
+                }
+            }
+
+            if (foundItem) {
+                document.getElementById('edit-item-id').value = foundItem.id;
+                document.getElementById('db-game-select').value = foundGame;
+                document.getElementById('db-nominal').value = foundItem.name;
+                document.getElementById('db-price').value = foundItem.price;
+
+                document.getElementById('db-form-title').textContent = "Edit Data Diamond";
+                document.getElementById('btn-cancel-edit').classList.remove('hidden');
+                
+                showToast("Silakan sesuaikan data pada form kiri", "info");
+            }
+        }
+
+        function deleteDbProduct(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus nominal ini dari database?")) {
+                for (const gameKey in dbProducts) {
+                    dbProducts[gameKey] = dbProducts[gameKey].filter(d => d.id !== id);
+                }
+                localStorage.setItem('sakutopup_db_products', JSON.stringify(dbProducts));
+                renderDbProducts();
+                
+                if (selectedGameKey) {
+                    renderDiamonds();
+                }
+                showToast("Item berhasil dihapus dari database", "info");
+            }
+        }
+
+        function resetDbForm() {
+            document.getElementById('edit-item-id').value = '';
+            document.getElementById('db-nominal').value = '';
+            document.getElementById('db-price').value = '';
+            document.getElementById('db-form-title').textContent = "Tambah Nominal Diamond";
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+        }
+
+        // ==========================================
+        // UTILITY FUNCTIONS & TOAST SYSTEMS
+        // ==========================================
+        function formatRupiah(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function copyToClipboard(text, event) {
+            if (event) event.stopPropagation(); // Prevent trigger active payment click
+            
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            showToast("Nomor rekening berhasil disalin!", "success");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-slate-900 border-slate-800 text-white";
+            let icon = "info";
+
+            if (type === "success") {
+                bgClass = "bg-emerald-950/90 border-emerald-800 text-emerald-400";
+                icon = "check-circle";
+            } else if (type === "error") {
+                bgClass = "bg-red-950/90 border-red-900 text-red-400";
+                icon = "alert-circle";
+            }
+
+            toast.className = `p-4 rounded-xl border flex items-center gap-3 shadow-2xl transition duration-300 transform translate-y-2 opacity-0 pointer-events-auto max-w-sm ${bgClass}`;
+            toast.innerHTML = `
+                <i data-lucide="${icon}" class="w-5 h-5 shrink-0"></i>
+                <span class="text-xs font-semibold">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Out & Delete
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
